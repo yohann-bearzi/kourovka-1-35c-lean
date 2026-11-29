@@ -1,0 +1,193 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A simple pro-orderable group (Kourovka Notebook, Problem 1.35(c))"
+  description: >-
+    A group is pro-orderable (an O*-group) if every bi-invariant partial order on it extends to a
+    bi-invariant linear order. A. I. Mal'cev and L. Fuchs asked whether a simple pro-orderable group
+    exists (Kourovka Notebook, Problem 1.35(c)). This project proves in Lean 4 that one does. The
+    witness is the commutator subgroup of the group of compactly supported piecewise linear order
+    automorphisms of the real line with finitely many breakpoints and all slopes powers of 2. The
+    existence of a simple pro-orderable group was known before: it follows from a construction of
+    Vincent Bagayoko (2025), and Martino Lupini (preprint, 16 October 2026) proved it for the
+    commutator subgroup F' of Thompson's group F. This project gives an independent proof for a third
+    group. No novelty is claimed for the existence result.
+  authors:
+    - "Yohann Bearzi"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yohann Bearzi"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20F60", "06F15", "20E32"]
+
+sources:
+  - title: "Thompson's group F′ is an O*-group: Positive conjugacy semigroups in Thompson's group F′"
+    authors:
+      - "Martino Lupini"
+    id: "https://doi.org/10.5281/zenodo.23419996"
+    type: "paper"
+    location: "Zenodo preprint, 16 October 2026"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves that F' is a simple pro-orderable group. The proof in this repository was found on 28
+      November 2026, before we knew of the preprint, and uses a different group. Both proofs use the
+      four cones given by the slope sign at an extreme point of the support, the reduction to one-bump
+      elements, and the matching of the end slopes. Lupini then uses a drift estimate and a bound on
+      the commutator width of F'; here the lemma K135c.key takes the place of that part.
+  - title: "Ordered groups of formal series, and a conjugacy problem"
+    authors:
+      - "Vincent Bagayoko"
+    id: "https://arxiv.org/abs/2509.09186v1"
+    type: "paper"
+    location: "Corollary 4.22 and Remark 4.23"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Constructs a linearly ordered group in which any two positive elements are conjugate. Such a
+      group is simple and pro-orderable, as the 2009 problem survey notes (comment on Problem 3.31).
+      The proof here uses a different group and does not use this construction.
+  - title: "The Kourovka Notebook: Unsolved Problems in Group Theory, Problem 1.35(c)"
+    contributors:
+      - name: "E. I. Khukhro"
+        role: "editor"
+      - name: "V. D. Mazurov"
+        role: "editor"
+      - name: "A. I. Mal'cev"
+        role: "problem proposer"
+      - name: "L. Fuchs"
+        role: "problem proposer"
+    id: "https://arxiv.org/abs/1401.0300v50"
+    type: "book"
+    location: "Problem 1.35(c)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Source of the question. The edition of 2 November 2026 still lists it as open."
+  - title: "Order extension in Chehata's group"
+    authors:
+      - "Martino Lupini"
+    id: "https://doi.org/10.5281/zenodo.23838012"
+    type: "paper"
+    location: "Zenodo preprint, 31 October 2026"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Order extension for the group of all compactly supported piecewise linear homeomorphisms of the
+      real line with finitely many pieces. That group contains the group used here.
+  - title: "Partial bi-orders and positive conjugacy in the derived Brown–Thompson groups"
+    authors:
+      - "Martino Lupini"
+    id: "https://doi.org/10.5281/zenodo.23834569"
+    type: "paper"
+    location: "Zenodo preprint, 1 November 2026"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Order extension for the derived Brown–Thompson groups."
+  - title: "Partial orders on Dlab groups"
+    authors:
+      - "N. Ya. Medvedev"
+    id: "https://doi.org/10.1023/A:1010256703986"
+    type: "paper"
+    location: "Algebra i Logika 40 (2001), 135–157; English: Algebra and Logic 40 (2001), 75–86"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: >-
+      The step that multiplies an element by one of its conjugates to obtain a one-bump element
+      (K135c.bump_of_pos) is close to an argument used there.
+  - title: "On infinite simple permutation groups"
+    authors:
+      - "G. Higman"
+    id: "https://doi.org/10.5486/pmd.1954.3.3-4.06"
+    type: "paper"
+    location: "Publ. Math. Debrecen 3 (1954), 221–226"
+    relationship: "background"
+    author_endorsement: "n/a"
+    note: "Source of the argument used for simplicity (K135c.higman)."
+  - title: "Unsolved problems in ordered and orderable groups"
+    authors:
+      - "V. V. Bludov"
+      - "A. M. W. Glass"
+      - "V. M. Kopytov"
+      - "N. Ya. Medvedev"
+    id: "https://arxiv.org/abs/0906.2621"
+    type: "paper"
+    location: "Problem 3.16"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Restates the question as Problem 3.16. The comment on Problem 3.31 notes that a linearly ordered
+      group with all positive elements conjugate would answer it.
+
+related_formalizations:
+  - title: "google-deepmind/formal-conjectures: FormalConjectures/Kourovka/1_35c.lean"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/7efc6d1bc4e8a3ade51d63269ac108058fd6f3cc/FormalConjectures/Kourovka/1_35c.lean"
+    relationship: "other"
+    note: >-
+      Statement only, with sorry. The two definitions and the statement in Challenge.lean are copied
+      from this file. Only the namespace is different. No earlier Lean proof of this statement was
+      found in a search on 29 November 2026 (formal-conjectures, the Palomar registry, GitHub Lean
+      code search and the Left to Solve repository). The search is not exhaustive.
+
+status:
+  scope: >-
+    The compared theorem asserts that a simple pro-orderable group exists. The library also proves
+    this for the explicit group K135c.G. It proves that each of four explicit cones is the positive
+    cone of a bi-invariant linear order, and that every strict positive cone of a bi-invariant
+    partial order is contained in one of them.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Kourovka135c.kourovka_1_35c"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        One Claude Opus 5.5 agent found the proof and wrote the Lean code, starting from the
+        statement in formal-conjectures. A second Claude Opus 5.5 session chose the pool of problems,
+        checked the written argument step by step, re-ran the Lean checks, ported the code to Lean
+        4.35 modules and wrote the documentation and this file.
+      cost:
+        wall_time: "about 1.6 hours for the agent that found the proof, including its search for a problem"
+        spend_usd: "not tracked"
+        hardware: "one Apple silicon Mac and the model API"
+  spend_usd: "not tracked"
+  notes: >-
+    The human maintainer directed the work (the goal, the requirement of a Lean proof, and the
+    decision to publish). The mathematics and the Lean code were produced by the model.
+
+fidelity:
+  divergences: >-
+    None known. The definitions and the statement agree with the formal-conjectures file, apart from
+    the namespace. Partial and linear orders are Mathlib's IsPartialOrder and IsLinearOrder on a
+    relation; IsSimpleGroup is Mathlib's.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (a separate session of the model that found the proof)"
+  notes: >-
+    The written argument was checked step by step by a second session of the same model, so the two
+    are not independent reviewers. No mathematician has reviewed the proof.
+
+alignment:
+  namespace: "Kourovka135c"
+  statements:
+    - source: "Kourovka Notebook, Problem 1.35(c)"
+      lean: "Kourovka135c.kourovka_1_35c"
+      module: "Solution"
+      status: "proved"
+      note: "Affirmative answer to the question. The group in the proof is K135c.G."
+
+acknowledgements: >-
+  The statement is from google-deepmind/formal-conjectures. The proof uses Mathlib.
