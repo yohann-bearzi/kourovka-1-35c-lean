@@ -126,7 +126,7 @@ lake build
   maximal partial orders of Dlab's groups. Step 4 above is close to an argument used there. The group
   `D_H(I)` of that paper allows infinitely many breakpoints. For `H` of rank 1 it has exactly four
   maximal partial orders. By our reading of the paper only two of them are linear, so this group is
-  not pro-orderable.
+  not pro-orderable. Lupini's paper on F′ draws the same conclusion.
 - **C. G. Chehata**, [*An algebraically simple ordered group*](https://doi.org/10.1112/plms/s3-2.1.183),
   Proc. London Math. Soc. (3) 2 (1952), 183–197, gave a simple group with a bi-invariant linear order.
 - **G. Higman**, [*On infinite simple permutation groups*](https://doi.org/10.5486/pmd.1954.3.3-4.06),
@@ -137,10 +137,11 @@ lake build
 ## How this was produced
 
 The proof was found and formalised by an AI agent, Claude Opus 5.5 running in Claude Code, on
-28 November 2026. A second session of the same model chose the pool of problems, checked the written
-argument step by step, re-ran the Lean checks, ported the code to Lean 4.35 and wrote this text.
-Yohann Bearzi directed the work and is responsible for this repository. **No mathematician has
-reviewed the proof.** The evidence for it is the Lean proof.
+28 November 2026. A separate instance of the same model coordinated the work: it chose the pool of
+problems, checked the written argument step by step, re-ran the Lean checks, searched for prior work,
+ported the code to Lean 4.35 and wrote this text. Yohann Bearzi directed the work and is responsible
+for this repository. **No mathematician has reviewed the proof.** The evidence for it is the Lean
+proof.
 
 ## Licence
 

@@ -154,9 +154,10 @@ automation:
       framework: "Claude Code"
       tool_setup: >-
         One Claude Opus 5.5 agent found the proof and wrote the Lean code, starting from the
-        statement in formal-conjectures. A second Claude Opus 5.5 session chose the pool of problems,
-        checked the written argument step by step, re-ran the Lean checks, ported the code to Lean
-        4.35 modules and wrote the documentation and this file.
+        statement in formal-conjectures. A separate Claude Opus 5.5 instance coordinated the work: it
+        chose the pool of problems, checked the written argument step by step, re-ran the Lean checks,
+        searched for prior work, ported the code to Lean 4.35 modules and wrote the documentation and
+        this file.
       cost:
         wall_time: "about 1.6 hours for the agent that found the proof, including its search for a problem"
         spend_usd: "not tracked"
@@ -175,9 +176,9 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Claude Opus 5.5 (a separate session of the model that found the proof)"
+    - "Claude Opus 5.5 (a separate instance of the model that found the proof)"
   notes: >-
-    The written argument was checked step by step by a second session of the same model, so the two
+    The written argument was checked step by step by a separate instance of the same model, so the two
     are not independent reviewers. No mathematician has reviewed the proof.
 
 alignment:
